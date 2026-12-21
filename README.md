@@ -43,7 +43,7 @@ export { AssistantAvatar }
 
 ## Use a plush character
 
-Choose a `character` or pair `shape` with `color` to tint a bundled WebP texture. In `thinking`, the dots float above the character. Check the [plush license terms](#license-and-credits) before use.
+Choose a `character` or pair `shape` with `color` to tint a bundled WebP texture. In `thinking`, the dots float above the character.
 
 ```tsx
 import { PlushBot } from '@meowsora/bloub/plush'
@@ -76,6 +76,6 @@ See the [contributing guide](https://github.com/meowsora/bloub/blob/main/CONTRIB
 
 ## License and credits
 
-The [MIT license](https://github.com/meowsora/bloub/blob/main/LICENSE) covers the flat entry and shared engine. New plush contributions use [PolyForm Noncommercial 1.0.0](https://github.com/meowsora/bloub/blob/main/LICENSE-PLUSH.md). Earlier MIT grants remain in effect for releases through `@meowsora/bloub` 1.0.0, including the original textures.
+The [MIT License](./LICENSE) covers Bloub and all bundled artwork.
 
-This React port adapts Jérémy Perret’s [Bloub v0.7.0](https://github.com/NorbertBodziony/bloub/tree/4194610ee60664a7497c1055d2215e8f0f65b92f) code, animation data, and plush artwork. Fur contrast, edge fading, and eye sizing follow the [MIT-licensed v0.7.1 update](https://github.com/NorbertBodziony/bloub/tree/220137d3522afa3e9b54c3c808b01c8c3f6b013a).
+This React port adapts [Bloub v0.7.0](https://github.com/NorbertBodziony/bloub/tree/4194610ee60664a7497c1055d2215e8f0f65b92f), including Jérémy Perret’s animation engine and Synthetify Labs’ plush code and artwork. Fur contrast, edge fading, and eye sizing follow the [MIT-licensed v0.7.1 update](https://github.com/NorbertBodziony/bloub/tree/220137d3522afa3e9b54c3c808b01c8c3f6b013a).

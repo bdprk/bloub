@@ -40,7 +40,7 @@ On `BloubBot`, `paper` sets the color behind the eyes and affects distant partic
 
 ### Plush characters and transitions
 
-On `PlushBot`, a `character` supplies the artwork and default face, overriding `shape` and `color`. You can still set `expression`. See the [component licenses](../LICENSE) for plush usage terms.
+On `PlushBot`, a `character` supplies the artwork and default face, overriding `shape` and `color`. You can still set `expression`.
 
 | Prop         | Options                                                                                                                                         |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |

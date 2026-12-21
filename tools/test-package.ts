@@ -44,7 +44,7 @@ function pack() {
   assert(tarball, 'npm pack returned no tarball')
 
   const paths = new Set(tarball.files.map((file) => file.path))
-  const metadata = ['LICENSE', 'LICENSE-PLUSH.md', 'README.md', 'package.json']
+  const metadata = ['LICENSE', 'README.md', 'package.json']
   const entries = ['dist/index.js', 'dist/index.d.ts', 'dist/plush/index.js', 'dist/plush/index.d.ts']
 
   for (const name of [...metadata, ...entries]) {
@@ -147,11 +147,8 @@ try {
 
   const installed = realpathSync(join(consumer, 'node_modules/@meowsora/bloub'))
   const manifest = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
-  assert.equal(manifest.license, 'MIT AND PolyForm-Noncommercial-1.0.0')
-
-  for (const file of ['LICENSE', 'LICENSE-PLUSH.md']) {
-    assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(root, file)), file)
-  }
+  assert.equal(manifest.license, 'MIT')
+  assert.deepEqual(readFileSync(join(installed, 'LICENSE')), readFileSync(join(root, 'LICENSE')))
 
   checkAppearanceModules(installed)
   await checkInstalledImages(installed)

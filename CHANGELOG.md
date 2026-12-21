@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### License
+
+Restored MIT licensing for the entire package, including `PlushBot` and its textures.
+
 ## 2.0.1
 
 Bloub now builds with TypeScript 7.1.2. The JavaScript, type declarations, and avatar textures are unchanged from 2.0.0.
