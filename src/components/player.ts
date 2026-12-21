@@ -284,9 +284,10 @@ function createPlayer(initial: AvatarProps) {
 
   // Allow time spent waiting for the next capped frame, but clamp long stalls.
   function tick(ms: number) {
-    const budget = props.fps && props.fps > 0 ? 1 / props.fps : 0
+    const budget =
+      props.fps !== undefined && Number.isFinite(props.fps) && props.fps > 0 ? 1 / props.fps : 0
 
-    const dt = last !== undefined ? Math.min((ms - last) / 1000, 0.064 + budget) : 0
+    const dt = last !== undefined ? clamp((ms - last) / 1000, 0, 0.064 + budget) : 0
     last = ms
     clock += dt
 

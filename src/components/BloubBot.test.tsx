@@ -585,6 +585,16 @@ describe('playback and fixed frames', () => {
     expect(p.frame()).toEqual(settled)
   })
 
+  it('keeps the playback clock monotonic when frame timestamps move backward', () => {
+    const onElapsedChange = vi.fn()
+    const p = player({ playing: true, onElapsedChange })
+    p.advance(5, 20)
+    const before = onElapsedChange.mock.lastCall?.[0] ?? 0
+    expect(before).toBeGreaterThan(0)
+    p.advance(1, -50)
+    expect(onElapsedChange.mock.lastCall?.[0]).toBeCloseTo(before)
+  })
+
   it.each([true, false])('accepts later state changes after a manual preview (frozen = %s)', (frozen) => {
     const props = { onStateChange: vi.fn(), frozenAt: frozen ? 0 : undefined }
     const p = player({ ...props, state: 'idle' })
