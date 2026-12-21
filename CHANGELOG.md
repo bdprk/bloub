@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.2
+
 ### License
 
 Restored MIT licensing for the entire package, including `PlushBot` and its textures.
