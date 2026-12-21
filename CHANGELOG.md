@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### License
+
+The MIT license once again covers the full package, including `PlushBot` and the bundled textures. Commercial use requires no separate plush license. The React API and artwork are unchanged.
+
 ## 2.0.1
 
 Bloub now builds with TypeScript 7.1.2. The JavaScript, type declarations, and avatar textures are unchanged from 2.0.0.
