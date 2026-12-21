@@ -60,6 +60,11 @@ function WarpCanvas({ change, size, frame }: PlushBodyProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const connected = useRef(false)
   const renderer = useRef<ReturnType<typeof createWarp>>(null)
+  const bound = useRef<{
+    before: PlushBodyView
+    after: PlushBodyView
+    textures: WarpTextures
+  } | null>(null)
   const [failed, setFailed] = useState(false)
   const side = Math.round((size ?? VIEWBOX_SIZE) * (globalThis.devicePixelRatio || 1))
   const { before, after, textures } = change
@@ -69,13 +74,29 @@ function WarpCanvas({ change, size, frame }: PlushBodyProps) {
       return
     }
 
+    const same =
+      bound.current?.before === before &&
+      bound.current?.after === after &&
+      bound.current?.textures === textures
+
+    if (!same && renderer.current) {
+      renderer.current.dispose()
+      renderer.current = null
+    }
+
     const gl = (renderer.current ??= createWarp(canvas.current!, textures, before.radii, after.radii))
 
     if (!gl) {
+      bound.current = null
       setFailed(true)
       return
     }
 
+    bound.current = {
+      before,
+      after,
+      textures,
+    }
     connected.current = true
 
     return () => {
@@ -84,9 +105,10 @@ function WarpCanvas({ change, size, frame }: PlushBodyProps) {
       // Strict Mode immediately reconnects effects on the same canvas. Losing its
       // context is irreversible, so dispose only after the last cleanup.
       queueMicrotask(() => {
-        if (!connected.current) {
+        if (!connected.current && renderer.current === gl) {
           gl.dispose()
           renderer.current = null
+          bound.current = null
         }
       })
     }

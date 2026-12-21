@@ -56,6 +56,50 @@ it('reuses the canvas during Strict Mode replay and releases WebGL on unmount', 
   expect(dispose).toHaveBeenCalledTimes(1)
 })
 
+it('recreates the warp renderer when textures change on the same startTime', async () => {
+  const disposeFirst = vi.fn()
+  const disposeSecond = vi.fn()
+
+  const create = vi
+    .spyOn(warp, 'createWarp')
+    .mockReturnValueOnce({
+      draw: vi.fn(),
+      dispose: disposeFirst,
+    })
+    .mockReturnValueOnce({
+      draw: vi.fn(),
+      dispose: disposeSecond,
+    })
+
+  const { root } = await mountWarp()
+  expect(create).toHaveBeenCalledTimes(1)
+  expect(disposeFirst).not.toHaveBeenCalled()
+
+  const updated = {
+    ...change,
+    after: { url: 'third.webp', radii: [1.4] },
+    textures: {
+      before: new Image(),
+      after: new Image(),
+    },
+  }
+
+  await act(async () =>
+    root.render(
+      <svg>
+        <PlushBody change={updated} transition="warp" frame={transitionFrame('warp', 0.2)} />
+      </svg>,
+    ),
+  )
+
+  expect(disposeFirst).toHaveBeenCalledTimes(1)
+  expect(create).toHaveBeenCalledTimes(2)
+  expect(disposeSecond).not.toHaveBeenCalled()
+
+  await act(async () => root.render(null))
+  expect(disposeSecond).toHaveBeenCalledTimes(1)
+})
+
 it.each(['context', 'compile', 'link'])(
   'uses the destination image when warp fails at %s',
   async (stage) => {
