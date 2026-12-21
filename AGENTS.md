@@ -16,9 +16,8 @@ Use English throughout the repository, including filenames, code, documentation 
 
 ## Upstream licensing
 
-- Use `NorbertBodziony/bloub` v0.8.0 (`37daa9b63205ebbd5fba7008df150f80ba263b05`) as the last fully MIT-licensed upstream release.
-- Do not copy or port noncommercial upstream code or assets. Implement later improvements independently.
-- Record the source revision and license of imported code and artwork.
+- [NorbertBodziony/bloub v0.8.0](https://github.com/NorbertBodziony/bloub/tree/37daa9b63205ebbd5fba7008df150f80ba263b05) is the last fully MIT-licensed upstream release.
+- Implement later plush improvements independently. Do not import noncommercial code or artwork.
 
 ## Code style
 

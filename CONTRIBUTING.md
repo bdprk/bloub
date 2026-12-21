@@ -29,9 +29,7 @@ Describe user-visible changes under `## Unreleased` in the [changelog](./CHANGEL
 
 ## Licensing
 
-Contribute code and artwork under the [MIT license](./LICENSE). For third-party material, record the source, version, and license, and preserve the required notices.
-
-[Upstream Bloub v0.8.0](https://github.com/NorbertBodziony/bloub/tree/37daa9b63205ebbd5fba7008df150f80ba263b05) was the [last release with MIT licensing for all components](https://github.com/NorbertBodziony/bloub/pull/18). Use that release or an earlier MIT version when porting plush code or artwork. Implement later improvements independently.
+All contributions must be compatible with the [MIT License](./LICENSE). Document the source and license of third-party code and artwork.
 
 ## Submit a pull request
 

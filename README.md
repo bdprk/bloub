@@ -76,6 +76,6 @@ See the [contributing guide](https://github.com/meowsora/bloub/blob/main/CONTRIB
 
 ## License and credits
 
-The [MIT license](https://github.com/meowsora/bloub/blob/main/LICENSE) covers both `BloubBot` and `PlushBot`, the shared animation engine, and the bundled WebP textures. You can use them in commercial projects. Include the copyright notices and license text when distributing copies or substantial portions of Bloub.
+The [MIT License](./LICENSE) covers Bloub and all bundled artwork.
 
 This React port adapts [Bloub v0.7.0](https://github.com/NorbertBodziony/bloub/tree/4194610ee60664a7497c1055d2215e8f0f65b92f), including Jérémy Perret’s animation engine and Synthetify Labs’ plush code and artwork. Fur contrast, edge fading, and eye sizing follow the [MIT-licensed v0.7.1 update](https://github.com/NorbertBodziony/bloub/tree/220137d3522afa3e9b54c3c808b01c8c3f6b013a).

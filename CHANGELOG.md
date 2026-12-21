@@ -4,7 +4,7 @@
 
 ### License
 
-The MIT license once again covers the full package, including `PlushBot` and the bundled textures. Commercial use requires no separate plush license. The React API and artwork are unchanged.
+Restored MIT licensing for the entire package, including `PlushBot` and its textures.
 
 ## 2.0.1
 
